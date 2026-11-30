@@ -148,6 +148,32 @@
           }
         ]
       }
+    ],
+    quiz: [
+      {
+        q: '在 △ABC 中，DE ∥ BC，若 AD ＝ 4，DB ＝ 6，AE ＝ 6，則 EC ＝ ？',
+        options: ['4', '8', '9', '10'],
+        answer: 2,
+        explain: '因為 DE ∥ BC，由平行線截比例線段性質可得 AD : DB ＝ AE : EC，即 4 : 6 ＝ 6 : EC，交叉相乘得 4×EC ＝ 36，所以 EC ＝ 9。'
+      },
+      {
+        q: '承上題，若 DE ∥ BC，AD ＝ 3，AB ＝ 9，BC ＝ 12，則 DE ＝ ？',
+        options: ['3', '4', '6', '8'],
+        answer: 1,
+        explain: '要注意要用「上 : 全 ＝ 中 : 底」！AD : AB ＝ DE : BC，即 3 : 9 ＝ DE : 12，約分後 1 : 3 ＝ DE : 12，所以 DE ＝ 4。'
+      },
+      {
+        q: '在 △ABC 中，D、E 分別為 AB、AC 的中點，若 BC ＝ 18，則 DE ＝ ？',
+        options: ['6', '9', '12', '36'],
+        answer: 1,
+        explain: '由三角形兩邊中點連線性質可知，DE 平行 BC 且 DE 長度剛好是底邊 BC 的一半，所以 DE ＝ 18 ÷ 2 ＝ 9。'
+      },
+      {
+        q: '下列哪一組條件「一定」能保證 △ABC 中的截線 DE 平行底邊 BC？',
+        options: ['AD＝2, DB＝3, AE＝3, EC＝2', 'AD＝4, DB＝6, AE＝6, EC＝9', 'AD＝4, AB＝8, DE＝5, BC＝10', '∠A＝60°, AD＝AE'],
+        answer: 1,
+        explain: '檢查左邊比 AD : DB ＝ 4 : 6 ＝ 2 : 3，右邊比 AE : EC ＝ 6 : 9 ＝ 2 : 3。因為兩側截比例相等，所以 DE 必平行 BC！（選項 C 只有上:全與中:底相等，在一般情況下不一定平行）'
+      }
     ]
   });
 })();

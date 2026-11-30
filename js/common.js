@@ -546,8 +546,134 @@
       });
     }
 
+    // 渲染隨堂練習題
+    function renderQuizSection(quizList) {
+      if (!quizList || !quizList.length) return;
+      var section = document.createElement('section');
+      section.className = 'quiz-section';
+      section.id = 'quiz-section';
+
+      var container = document.createElement('div');
+      container.className = 'quiz-container';
+      section.appendChild(container);
+
+      var header = document.createElement('div');
+      header.className = 'quiz-header';
+      header.innerHTML = '<h2 class="quiz-title">📝 隨堂練習（點選答案立刻看解說）</h2>';
+
+      var scoreBar = document.createElement('div');
+      scoreBar.className = 'quiz-score-bar';
+      var scorePill = document.createElement('span');
+      scorePill.className = 'quiz-score-pill';
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'ctrl-btn';
+      resetBtn.textContent = '🔄 重新作答';
+      scoreBar.appendChild(scorePill);
+      scoreBar.appendChild(resetBtn);
+      header.appendChild(scoreBar);
+      container.appendChild(header);
+
+      var grid = document.createElement('div');
+      grid.className = 'quiz-grid';
+      container.appendChild(grid);
+
+      var answered = {};
+      var correctCount = 0;
+
+      function updateScore() {
+        var doneCount = Object.keys(answered).length;
+        scorePill.textContent = '已作答 ' + doneCount + ' / ' + quizList.length + ' 題 ・ 答對 ' + correctCount + ' 題';
+      }
+
+      function buildCards() {
+        grid.innerHTML = '';
+        answered = {};
+        correctCount = 0;
+        updateScore();
+
+        var labels = ['A', 'B', 'C', 'D'];
+        quizList.forEach(function (item, qIdx) {
+          var card = document.createElement('article');
+          card.className = 'quiz-card';
+
+          var title = document.createElement('p');
+          title.className = 'quiz-q-title';
+          title.innerHTML = '<span class="quiz-q-num">第 ' + (qIdx + 1) + ' 題</span>' + item.q;
+          card.appendChild(title);
+
+          var optWrap = document.createElement('div');
+          optWrap.className = 'quiz-options';
+
+          var expBox = document.createElement('div');
+          expBox.className = 'quiz-explanation';
+
+          var buttons = [];
+          item.options.forEach(function (optText, oIdx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt-btn';
+            btn.innerHTML = '<strong>(' + labels[oIdx] + ')</strong> <span>' + optText + '</span>';
+
+            btn.addEventListener('click', function () {
+              if (answered[qIdx] !== undefined) return;
+              if (global.MathSpeech) global.MathSpeech.unlock();
+
+              answered[qIdx] = oIdx;
+              var isRight = oIdx === item.answer;
+              if (isRight) correctCount++;
+              updateScore();
+
+              buttons.forEach(function (b, bIdx) {
+                b.disabled = true;
+                if (bIdx === item.answer) {
+                  b.classList.add(isRight ? 'correct' : 'reveal-correct');
+                }
+              });
+              if (!isRight) btn.classList.add('wrong');
+
+              expBox.classList.toggle('is-wrong', !isRight);
+              expBox.classList.add('visible');
+              expBox.innerHTML =
+                '<div class="quiz-exp-head">' +
+                  '<span>' + (isRight ? '✓ 答對了！' : '✗ 答錯了，正確答案是 (' + labels[item.answer] + ')') + '</span>' +
+                  '<button type="button" class="quiz-speak-btn">🔊 朗讀解說</button>' +
+                '</div>' +
+                '<div>' + item.explain + '</div>';
+
+              var speakBtn = expBox.querySelector('.quiz-speak-btn');
+              if (speakBtn) {
+                speakBtn.addEventListener('click', function () {
+                  if (global.MathSpeech) {
+                    global.MathSpeech.unlock();
+                    global.MathSpeech.speak(item.explain);
+                  }
+                });
+              }
+            });
+
+            buttons.push(btn);
+            optWrap.appendChild(btn);
+          });
+
+          card.appendChild(optWrap);
+          card.appendChild(expBox);
+          grid.appendChild(card);
+        });
+      }
+
+      resetBtn.addEventListener('click', function () {
+        if (global.MathSpeech) global.MathSpeech.stop();
+        buildCards();
+      });
+
+      buildCards();
+      document.body.appendChild(section);
+    }
+
     // 初始化第一個模式
     selectMode(0);
+    renderQuizSection(config.quiz);
 
     return {
       redraw: redrawStatic,
