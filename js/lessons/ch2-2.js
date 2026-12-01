@@ -160,28 +160,95 @@
     ],
     quiz: [
       {
-        q: '在圓 O 中，若弧 AB 的度數為 84°，則弧 AB 所對的圓周角 ∠APB 為幾度？',
-        options: ['21°', '42°', '84°', '168°'],
+        q: '【會考精選】如圖，A、B、C 三點在圓 O 上，若 ∠ABC ＝ 125°，則圓心角 ∠AOC（劣弧 AC 所對）為幾度？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 115 }, r = 74;
+          var A = { x: 116, y: 78 }, B = { x: 180, y: 41 }, C = { x: 244, y: 78 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, O, A, { stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, O, C, { stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, B, A, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, B, C, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, O, 'O', { x: 0, y: 16 }, '#2563eb');
+          SVG.point(svg, A, 'A', { x: -14, y: 0 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: 0, y: -14 }, '#ea580c');
+          SVG.point(svg, C, 'C', { x: 14, y: 0 }, '#1e293b');
+        },
+        options: ['55°', '110°', '125°', '250°'],
         answer: 1,
-        explain: '圓周角的度數永遠等於它所對弧度數的一半！所以 ∠APB ＝ 84° ÷ 2 ＝ 42°。'
+        explain: '∠ABC ＝ 125° 所對的是「優弧 AC」，度數為 125° × 2 ＝ 250°。因此「劣弧 AC」度數 ＝ 360° − 250° ＝ 110°，圓心角 ∠AOC ＝ 110°！'
       },
       {
-        q: '承上題，若 AB 是圓 O 的直徑，P 是圓周上異於 A、B 的任意一點，則 ∠APB 必為幾度？',
-        options: ['45°', '60°', '90°', '180°'],
+        q: '【會考精選】如圖，AB 為圓 O 的直徑，C、D 為圓周上兩點且在 AB 同側。若 ∠ABD ＝ 35°，則 ∠BCD ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 130 }, r = 76;
+          var A = { x: 104, y: 130 }, B = { x: 256, y: 130 }, C = { x: 142, y: 64 }, D = { x: 215, y: 62 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.polygon(svg, [A, B, D, C], { fill: 'rgba(234,88,12,0.08)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, D, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: -14, y: 0 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: 14, y: 0 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: -10, y: -12 }, '#ea580c');
+          SVG.point(svg, D, 'D', { x: 10, y: -12 }, '#1e293b');
+        },
+        options: ['55°', '115°', '125°', '145°'],
         answer: 2,
-        explain: '直徑將圓切成兩個 180° 的半圓，所以直徑所對的圓周角 ＝ ½ × 180° ＝ 90°（直角）！'
+        explain: '因 AB 為直徑，∠ADB ＝ 90°，故 ∠DAB ＝ 90° − 35° ＝ 55°。又 ABCD 為圓內接四邊形，對角互補，所以 ∠BCD ＝ 180° − 55° ＝ 125°！'
       },
       {
-        q: '圓內接四邊形 ABCD 中，已知 ∠A ＝ 75°，∠B ＝ 110°，請問 ∠C 與 ∠D 各為幾度？',
-        options: ['∠C＝75°, ∠D＝110°', '∠C＝105°, ∠D＝70°', '∠C＝110°, ∠D＝75°', '∠C＝90°, ∠D＝90°'],
-        answer: 1,
-        explain: '圓內接四邊形的對角互補（相加等於 180°）！所以 ∠C ＝ 180° − 75° ＝ 105°，∠D ＝ 180° − 110° ＝ 70°。'
+        q: '【會考精選】如圖，AB 為圓 O 直徑，弦 CD ∥ AB，若劣弧 CD ＝ 80°，則 ∠ACD ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 130 }, r = 76;
+          var A = { x: 104, y: 130 }, B = { x: 256, y: 130 }, C = { x: 132, y: 71 }, D = { x: 228, y: 71 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, A, B, { stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, C, D, { stroke: '#059669', 'stroke-width': 2.2 });
+          SVG.line(svg, A, C, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.point(svg, A, 'A', { x: -14, y: 0 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: 14, y: 0 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: -12, y: -10 }, '#ea580c');
+          SVG.point(svg, D, 'D', { x: 12, y: -10 }, '#059669');
+        },
+        options: ['50°', '80°', '100°', '115°'],
+        answer: 3,
+        explain: '平行弦所夾的弧相等，故弧 AC ＝ 弧 BD ＝ (180° − 80°) ÷ 2 ＝ 50°。∠ACD 所對的是弧 ABD（經過 B 的弧），度數為 50°＋180° ＝ 230°，故 ∠ACD ＝ 230° ÷ 2 ＝ 115°！'
       },
       {
-        q: '在同一個圓上，A、B、C、D 為圓周上四點，若 ∠ACB 與 ∠ADB 都對著同一段弧 AB，且 ∠ACB ＝ 38°，則 ∠ADB ＝ ？',
-        options: ['19°', '38°', '52°', '76°'],
-        answer: 1,
-        explain: '同弧所對的所有圓周角度數都相等！因為兩個角都對著同一段弧 AB，所以 ∠ADB ＝ ∠ACB ＝ 38°。'
+        q: '【會考精選】如圖，圓 O 的兩弦 AB、CD 延長線交於圓外一點 P。若弧 AC ＝ 100°，弧 BD ＝ 36°，則 ∠P ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 135, y: 110 }, r = 68, P = { x: 295, y: 110 };
+          var A = { x: 96, y: 54 }, B = { x: 192, y: 74 }, C = { x: 96, y: 166 }, D = { x: 192, y: 146 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, A, P, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, C, P, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, P, 'P', { x: 12, y: 0 }, '#ea580c');
+          SVG.point(svg, A, 'A', { x: -10, y: -10 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: 4, y: -12 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: -10, y: 12 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 4, y: 14 }, '#1e293b');
+        },
+        options: ['32°', '36°', '64°', '68°'],
+        answer: 0,
+        explain: '連接 AD 可利用三角形外角性質推得「圓外角 ＝ ½ (大弧 − 小弧)」：∠P ＝ ½ (弧 AC − 弧 BD) ＝ ½ (100° − 36°) ＝ 32°。'
+      },
+      {
+        q: '【會考精選】如圖，圓內兩弦 AB、CD 相交於 P 點。若弧 AC ＝ 70°，弧 BD ＝ 50°，則 ∠APC ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 110 }, r = 74;
+          var A = { x: 122, y: 64 }, B = { x: 222, y: 170 }, C = { x: 122, y: 156 }, D = { x: 235, y: 60 };
+          var P = { x: 168, y: 114 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, A, B, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, C, D, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.point(svg, P, 'P', { x: 0, y: -14 }, '#1e293b');
+          SVG.point(svg, A, 'A', { x: -12, y: -8 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 12, y: -8 }, '#1e293b');
+        },
+        options: ['10°', '20°', '60°', '120°'],
+        answer: 2,
+        explain: '連接 BC，∠APC 是 △BPC 的外角，等於 ∠B＋∠C ＝ ½ 弧 AC ＋ ½ 弧 BD ＝ ½ (70°＋50°) ＝ 60°（即圓內角公式）。'
       }
     ]
   });

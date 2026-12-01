@@ -159,28 +159,95 @@
     ],
     quiz: [
       {
-        q: '下列哪一組條件「不能」用來判別兩個三角形相似？',
-        options: ['AA 相似', 'SAS 相似', 'SSS 相似', 'SSA 相似'],
-        answer: 3,
-        explain: '三角形相似判別只有 AA（或 AAA）、SAS、SSS 三種。SSA 的角沒有夾在兩邊中間，可能畫出兩種不同形狀的三角形，因此不能保證相似！'
-      },
-      {
-        q: '在 △ABC 與 △DEF 中，已知 ∠A ＝ 50°、∠B ＝ 60°，∠D ＝ 50°、∠F ＝ 70°，兩三角形是否相似？',
-        options: ['是，AA 相似', '是，SAS 相似', '否，角度不同', '條件不足無法判斷'],
+        q: '【會考精選】如圖，△ABC 中，D、E 分別在 AB、AC 上，且 ∠ADE ＝ ∠C。若 AD＝6，AE＝4，AC＝12，則 AB ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 170, y: 24 }, B = { x: 75, y: 190 }, C = { x: 285, y: 190 };
+          var D = { x: 120, y: 112 }, E = { x: 215, y: 78 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, D, E, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.angleArc(svg, D, A, E, 18, '#059669', 'rgba(5,150,105,0.2)');
+          SVG.angleArc(svg, C, B, A, 20, '#059669', 'rgba(5,150,105,0.2)');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: -14, y: 0 }, '#ea580c');
+          SVG.point(svg, E, 'E', { x: 14, y: -4 }, '#ea580c');
+        },
+        options: ['8', '9', '12', '18'],
         answer: 0,
-        explain: '在 △ABC 中，∠C ＝ 180° − 50° − 60° ＝ 70°。對照 △DEF 有 ∠A ＝ ∠D ＝ 50° 且 ∠C ＝ ∠F ＝ 70°，滿足兩組角相等（AA 相似）！'
+        explain: '注意反轉相似的對應頂點！因 ∠A 共用且 ∠ADE＝∠C，故 △ADE ∼ △ACB（AA 相似）。對應邊比例為 AD : AC ＝ AE : AB → 6 : 12 ＝ 4 : AB，解得 AB ＝ 8。'
       },
       {
-        q: '△ABC 的三邊長分別為 4、5、6，下列哪一組邊長的三角形與 △ABC 相似？',
-        options: ['6、7、8', '8、10、11', '10、12.5、15', '12、15、20'],
-        answer: 2,
-        explain: '檢查 SSS 相似：4×2.5＝10，5×2.5＝12.5，6×2.5＝15，三邊同時放大 2.5 倍，比值完全相等！'
-      },
-      {
-        q: '若 AB : DE ＝ BC : EF ＝ 1 : 2，還需要加上哪一個條件才能確定 △ABC ∼ △DEF（SAS 相似）？',
-        options: ['∠A ＝ ∠D', '∠B ＝ ∠E', '∠C ＝ ∠F', 'AC ＝ DF'],
+        q: '【會考精選】如圖，直角 △ABC 中，∠BAC ＝ 90°，AD ⊥ BC 於 D。若 BD＝4，CD＝9，則 AD ＝ ？',
+        draw: function (svg, SVG) {
+          var B = { x: 60, y: 175 }, C = { x: 300, y: 175 }, A = { x: 135, y: 50 }, D = { x: 135, y: 175 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, D, { stroke: '#ea580c', 'stroke-width': 2.5 });
+          SVG.rightAngle(svg, D, A, C, 10, '#059669');
+          SVG.rightAngle(svg, A, B, C, 10, '#2563eb');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 0, y: 14 }, '#ea580c');
+        },
+        options: ['5', '6', '6.5', '36'],
         answer: 1,
-        explain: 'SAS 相似的「A」必須是這兩條成比例的邊（AB 與 BC、DE 與 EF）所夾的角，也就是 ∠B ＝ ∠E。'
+        explain: '由母子相似性質（AA 相似）：△ABD ∼ △CAD，可得 BD : AD ＝ AD : CD，即 AD² ＝ BD × CD ＝ 4 × 9 ＝ 36，故 AD ＝ 6。'
+      },
+      {
+        q: '【會考精選】如圖，梯形 ABCD 中，AD ∥ BC，對角線 AC、BD 交於 O。若 AD＝4，BC＝10，且 △AOD 面積為 8，則 △BOC 面積為多少？',
+        draw: function (svg, SVG) {
+          var A = { x: 125, y: 35 }, D = { x: 225, y: 35 }, B = { x: 65, y: 185 }, C = { x: 295, y: 185 };
+          var O = { x: 162, y: 80 };
+          SVG.polygon(svg, [A, D, C, B], { fill: 'none', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.polygon(svg, [A, D, O], { fill: 'rgba(37,99,235,0.16)', stroke: '#2563eb', 'stroke-width': 1.5 });
+          SVG.polygon(svg, [B, C, O], { fill: 'rgba(234,88,12,0.14)', stroke: '#ea580c', 'stroke-width': 1.5 });
+          SVG.point(svg, A, 'A', { x: -10, y: -10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 10, y: -10 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, O, 'O', { x: 16, y: 0 }, '#7c3aed');
+        },
+        options: ['20', '32', '40', '50'],
+        answer: 3,
+        explain: '因 AD ∥ BC，內錯角相等得 △AOD ∼ △COB (AA 相似)。邊長比 ＝ 4 : 10 ＝ 2 : 5，故面積比 ＝ 2² : 5² ＝ 4 : 25。8 : △BOC ＝ 4 : 25 → △BOC ＝ 50。'
+      },
+      {
+        q: '【會考精選】如圖，△ABC 中，D 在 AB 上，E 在 AC 上。已知 AD＝4，DB＝8，AE＝6，EC＝2，BC＝15，則 DE ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 170, y: 24 }, B = { x: 65, y: 190 }, C = { x: 285, y: 190 };
+          var D = { x: 135, y: 80 }, E = { x: 256, y: 148 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, D, E, { stroke: '#ea580c', 'stroke-width': 2.5 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: -14, y: -4 }, '#ea580c');
+          SVG.point(svg, E, 'E', { x: 14, y: 0 }, '#ea580c');
+        },
+        options: ['5', '7.5', '10', '無法確定'],
+        answer: 1,
+        explain: 'AB ＝ 4＋8 ＝ 12，AC ＝ 6＋2 ＝ 8。檢查夾 ∠A 的兩邊比例：AD : AC ＝ 4 : 8 ＝ 1 : 2，AE : AB ＝ 6 : 12 ＝ 1 : 2，故 △ADE ∼ △ACB (SAS 相似)！因此 DE ＝ ½ BC ＝ 7.5。'
+      },
+      {
+        q: '【會考精選】如圖，正方形 ABCD 的邊長為 12，E 為 BC 中點，F 在 CD 上且 AE ⊥ EF，則 CF ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 100, y: 30 }, B = { x: 100, y: 180 }, C = { x: 250, y: 180 }, D = { x: 250, y: 30 };
+          var E = { x: 175, y: 180 }, F = { x: 250, y: 142 };
+          SVG.polygon(svg, [A, B, C, D], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, E, { stroke: '#2563eb', 'stroke-width': 2.2 });
+          SVG.line(svg, E, F, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.rightAngle(svg, E, A, F, 10, '#059669');
+          SVG.point(svg, A, 'A', { x: -12, y: -8 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 12, y: -8 }, '#1e293b');
+          SVG.point(svg, E, 'E', { x: 0, y: 14 }, '#2563eb');
+          SVG.point(svg, F, 'F', { x: 14, y: 0 }, '#ea580c');
+        },
+        options: ['2', '3', '4', '6'],
+        answer: 1,
+        explain: '由 K 字型（一線三等角）AA 相似：∠B＝∠C＝90°，∠BAE＝90°−∠AEB＝∠CEF，故 △ABE ∼ △ECF。BE＝EC＝6，所以 AB : EC ＝ BE : CF → 12 : 6 ＝ 6 : CF，解得 CF ＝ 3。'
       }
     ]
   });

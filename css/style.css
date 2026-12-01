@@ -779,6 +779,22 @@ button {
   margin-right: 6px;
 }
 
+.quiz-figure {
+  width: 100%;
+  max-width: 360px;
+  margin: 2px auto;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.quiz-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .quiz-options {
   display: grid;
   grid-template-columns: 1fr 1fr;

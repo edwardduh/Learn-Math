@@ -602,6 +602,14 @@
           title.innerHTML = '<span class="quiz-q-num">第 ' + (qIdx + 1) + ' 題</span>' + item.q;
           card.appendChild(title);
 
+          if (typeof item.draw === 'function') {
+            var figWrap = document.createElement('div');
+            figWrap.className = 'quiz-figure';
+            var figSvg = SVG.el('svg', { viewBox: '0 0 360 220', preserveAspectRatio: 'xMidYMid meet' }, figWrap);
+            item.draw(figSvg, SVG, Geo);
+            card.appendChild(figWrap);
+          }
+
           var optWrap = document.createElement('div');
           optWrap.className = 'quiz-options';
 

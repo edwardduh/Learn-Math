@@ -107,28 +107,69 @@
     ],
     quiz: [
       {
-        q: '三角形的內心是哪三條線的交點？',
-        options: ['三邊中垂線', '三個內角的角平分線', '三條中線', '三邊上的高'],
-        answer: 1,
-        explain: '內心是「三個內角平分線」的交點！因為角平分線上的點到兩邊等距，所以內心到三條邊等距離（＝內切圓半徑 r）。'
-      },
-      {
-        q: '已知 △ABC 的周長為 24，內切圓半徑 r ＝ 3，請問 △ABC 的面積是多少？',
-        options: ['18', '36', '72', '144'],
-        answer: 1,
-        explain: '使用內心面積公式：面積 ＝ ½ × 周長 × r ＝ ½ × 24 × 3 ＝ 36（或用 s＝24÷2＝12，面積＝rs＝12×3＝36）。'
-      },
-      {
-        q: '關於三角形內心的位置，下列敘述何者正確？',
-        options: ['鈍角三角形的內心在外部', '直角三角形的內心在斜邊中點', '任何三角形的內心都在內部', '內心到三個頂點等距離'],
+        q: '【會考精選】如圖，I 為 △ABC 的內心，若 ∠BIC ＝ 125°，則 ∠A ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 28 }, B = { x: 80, y: 185 }, C = { x: 280, y: 185 }, I = { x: 180, y: 135 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, I, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, C, I, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, I, 'I', { x: 0, y: -14 }, '#ea580c');
+        },
+        options: ['55°', '62.5°', '70°', '80°'],
         answer: 2,
-        explain: '無論銳角、直角或鈍角三角形，內切圓都包在三角形裡面，所以內心永遠在三角形內部，且是「到三邊等距離」（到三頂點等距的是外心）。'
+        explain: '在 △BIC 中，∠IBC＋∠ICB ＝ 180°−125° ＝ 55°。因為 BI、CI 平分 ∠B 與 ∠C，所以 ∠B＋∠C ＝ 55°×2 ＝ 110°，故 ∠A ＝ 180° − 110° ＝ 70°！（公式：∠BIC ＝ 90° ＋ ½∠A）'
       },
       {
-        q: '直角三角形兩股長為 6 和 8、斜邊為 10，請問它的內切圓半徑 r 為多少？',
-        options: ['1', '2', '3', '5'],
+        q: '【會考精選】I 為 △ABC 的內心，若 AB＝7、BC＝9、AC＝8，則 △AIB : △BIC : △AIC 的面積比為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 170, y: 28 }, B = { x: 75, y: 185 }, C = { x: 285, y: 185 }, I = { x: 174, y: 132 };
+          SVG.polygon(svg, [A, B, C], { fill: 'none', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, I, { stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.line(svg, B, I, { stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.line(svg, C, I, { stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, I, 'I', { x: 12, y: -6 }, '#ea580c');
+        },
+        options: ['1 : 1 : 1', '7 : 9 : 8', '49 : 81 : 64', '8 : 9 : 7'],
         answer: 1,
-        explain: '三角形面積 ＝ ½×6×8 ＝ 24，周長 ＝ 6+8+10 ＝ 24（半周長 s＝12）。代入面積 ＝ r×s 得 24 ＝ r×12，所以 r ＝ 2！（或用直角三角形公式 (6+8−10)÷2 ＝ 2）'
+        explain: '內心 I 到三邊等距離（高皆為內切圓半徑 r）。同高三角形的面積比等於底邊比，所以 △AIB : △BIC : △AIC ＝ AB : BC : AC ＝ 7 : 9 : 8！'
+      },
+      {
+        q: '【會考精選】如圖，I 為 △ABC 的內心，過 I 作 DE ∥ BC 分別交 AB、AC 於 D、E。若 AB＝10、AC＝12、BC＝14，則 △ADE 的周長為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 175, y: 26 }, B = { x: 75, y: 185 }, C = { x: 290, y: 185 };
+          var D = { x: 112, y: 126 }, E = { x: 247, y: 126 }, I = { x: 178, y: 126 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, D, E, { stroke: '#059669', 'stroke-width': 2.5 });
+          SVG.line(svg, B, I, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.line(svg, C, I, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: -14, y: 0 }, '#059669');
+          SVG.point(svg, E, 'E', { x: 14, y: 0 }, '#059669');
+          SVG.point(svg, I, 'I', { x: 0, y: -12 }, '#ea580c');
+        },
+        options: ['18', '22', '24', '26'],
+        answer: 1,
+        explain: '因 DE ∥ BC 且 BI、CI 為角平分線，內錯角相等得 DI ＝ DB、EI ＝ EC。因此 △ADE 周長 ＝ AD＋DI＋IE＋AE ＝ (AD＋DB)＋(AE＋EC) ＝ AB＋AC ＝ 10＋12 ＝ 22！'
+      },
+      {
+        q: '【會考精選】直角 △ABC 的三邊長分別為 5、12、13，若外接圓半徑為 R、內切圓半徑為 r，則 R ＋ r ＝ ？',
+        options: ['6.5', '8.5', '9', '10.5'],
+        answer: 1,
+        explain: '直角三角形外接圓半徑 R ＝ 斜邊÷2 ＝ 13÷2 ＝ 6.5；內切圓半徑 r ＝ (兩股和−斜邊)÷2 ＝ (5＋12−13)÷2 ＝ 2。故 R＋r ＝ 6.5＋2 ＝ 8.5。'
+      },
+      {
+        q: '【會考精選】已知 △ABC 的面積為 60，內切圓半徑 r ＝ 4，則 △ABC 的周長為多少？',
+        options: ['15', '24', '30', '45'],
+        answer: 2,
+        explain: '利用內心面積公式：面積 ＝ ½ × 周長 × r → 60 ＝ ½ × 周長 × 4 → 60 ＝ 2 × 周長 → 周長 ＝ 30。'
       }
     ]
   });

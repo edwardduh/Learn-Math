@@ -148,28 +148,94 @@
     ],
     quiz: [
       {
-        q: '已知圓 O 的半徑 r ＝ 6，若圓心 O 到直線 L 的距離 d ＝ 4，則直線 L 與圓 O 有幾個交點？',
-        options: ['0 個', '1 個', '2 個', '無限多個'],
+        q: '【會考精選】如圖，PA、PB 分別切圓 O 於 A、B 兩點。若 ∠APB ＝ 60°，且 OP ＝ 12，則切線長 PA ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 115, y: 110 }, r = 56, P = { x: 265, y: 110 };
+          var A = { x: 143, y: 61.5 }, B = { x: 143, y: 158.5 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.06)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, O, A, { stroke: '#059669', 'stroke-width': 1.8 });
+          SVG.line(svg, O, P, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.line(svg, P, A, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.line(svg, P, B, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.rightAngle(svg, A, O, P, 9, '#059669');
+          SVG.point(svg, O, 'O', { x: -14, y: 0 }, '#2563eb');
+          SVG.point(svg, P, 'P', { x: 14, y: 0 }, '#ea580c');
+          SVG.point(svg, A, 'A', { x: -4, y: -14 }, '#059669');
+          SVG.point(svg, B, 'B', { x: -4, y: 16 }, '#059669');
+        },
+        options: ['6', '6√2', '6√3', '12√3'],
         answer: 2,
-        explain: '比較距離 d 與半徑 r：因為 d ＝ 4 ＜ r ＝ 6，直線會穿過圓內部，所以與圓相交於 2 個點！'
+        explain: 'OP 平分 ∠APB，故 ∠APO ＝ 30°。又半徑 OA ⊥ PA，△OAP 為 30°-60°-90° 直角三角形，斜邊 OP＝12，所以 OA＝6，PA ＝ 6√3。'
       },
       {
-        q: '圓 O 的半徑為 5，P 為圓外一點，PA 切圓 O 於 A 點，若 OP ＝ 13，則切線長 PA ＝ ？',
-        options: ['8', '10', '12', '18'],
+        q: '【會考精選】如圖，圓 O 內切於四邊形 ABCD（四邊皆與圓相切）。若 AB＝9，BC＝11，CD＝14，則 AD ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 175, y: 110 }, r = 56;
+          var A = { x: 115, y: 48 }, B = { x: 85, y: 166 }, C = { x: 255, y: 174 }, D = { x: 245, y: 54 };
+          SVG.polygon(svg, [A, B, C, D], { fill: 'rgba(37,99,235,0.04)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.circle(svg, O, r, { fill: 'rgba(234,88,12,0.08)', stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: -12, y: -8 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 12, y: -8 }, '#1e293b');
+        },
+        options: ['10', '11', '12', '13'],
         answer: 2,
-        explain: '因為半徑 OA 垂直切線 PA，所以 △OAP 是直角三角形。由畢氏定理：PA ＝ √(OP² − OA²) ＝ √(13² − 5²) ＝ √144 ＝ 12。'
+        explain: '利用「圓外一點兩切線等長」可推得圓外切四邊形的對邊和相等：AB ＋ CD ＝ AD ＋ BC。代入 9 ＋ 14 ＝ AD ＋ 11，解得 AD ＝ 12。'
       },
       {
-        q: '從圓外一點 P 向圓 O 作兩條切線 PA、PB（A、B 為切點），若 PA ＝ 9，∠APB ＝ 60°，則 PB ＝ ？',
-        options: ['4.5', '9', '9√3', '18'],
-        answer: 1,
-        explain: '由圓外一點所作的兩條切線長必相等（△OAP ≅ △OBP），所以 PB ＝ PA ＝ 9，跟夾角幾度無關喔！'
+        q: '【會考精選】如圖，PA、PB 切圓 O 於 A、B，且 PA＝10。若另有一直線 CD 切圓 O 於 E，分別交 PA、PB 於 C、D，則 △PCD 的周長為何？',
+        draw: function (svg, SVG) {
+          var O = { x: 110, y: 110 }, r = 55, P = { x: 270, y: 110 };
+          var A = { x: 128, y: 58 }, B = { x: 128, y: 162 };
+          var C = { x: 185, y: 78 }, D = { x: 185, y: 142 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.06)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, P, A, { stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, P, B, { stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, C, D, { stroke: '#059669', 'stroke-width': 2.5 });
+          SVG.point(svg, P, 'P', { x: 14, y: 0 }, '#ea580c');
+          SVG.point(svg, A, 'A', { x: -8, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -8, y: 14 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 4, y: -12 }, '#059669');
+          SVG.point(svg, D, 'D', { x: 4, y: 14 }, '#059669');
+          SVG.point(svg, { x: 165, y: 110 }, 'E', { x: -12, y: 0 }, '#059669');
+        },
+        options: ['10', '15', '20', '25'],
+        answer: 2,
+        explain: '由切線長相等：CA ＝ CE、DB ＝ DE。因此 △PCD 周長 ＝ PC＋CE＋ED＋PD ＝ (PC＋CA)＋(PD＋DB) ＝ PA＋PB ＝ 10＋10 ＝ 20！'
       },
       {
-        q: '圓 O 的半徑為 10，有一條弦 AB 長為 16，請問圓心 O 到弦 AB 的距離（弦心距）為多少？',
-        options: ['4', '6', '8', '12'],
+        q: '【會考精選】如圖，圓 O 的半徑為 13，兩平行弦 AB＝24、CD＝10 位在圓心 O 的同側，則此兩平行弦之間的距離為何？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 140 }, r = 82;
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, { x: 105, y: 108 }, { x: 255, y: 108 }, { stroke: '#ea580c', 'stroke-width': 2.5 });
+          SVG.line(svg, { x: 148, y: 65 }, { x: 212, y: 65 }, { stroke: '#059669', 'stroke-width': 2.5 });
+          SVG.line(svg, O, { x: 180, y: 65 }, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.point(svg, O, 'O', { x: 0, y: 14 }, '#2563eb');
+          SVG.text(svg, 94, 108, 'A', { fill: '#ea580c', 'font-size': 13 });
+          SVG.text(svg, 266, 108, 'B', { fill: '#ea580c', 'font-size': 13 });
+          SVG.text(svg, 137, 65, 'C', { fill: '#059669', 'font-size': 13 });
+          SVG.text(svg, 223, 65, 'D', { fill: '#059669', 'font-size': 13 });
+        },
+        options: ['5', '7', '12', '17'],
         answer: 1,
-        explain: '弦心距會垂直平分弦 AB，所以半弦長 ＝ 16 ÷ 2 ＝ 8。再由畢氏定理：弦心距 ＝ √(半徑² − 半弦²) ＝ √(10² − 8²) ＝ √36 ＝ 6。'
+        explain: 'AB 的弦心距 ＝ √(13²−12²) ＝ 5；CD 的弦心距 ＝ √(13²−5²) ＝ 12。因為兩弦在圓心「同側」，兩弦距離 ＝ 12 − 5 ＝ 7！（若在異側才是 12＋5＝17）'
+      },
+      {
+        q: '【會考精選】已知圓 O 的半徑為 10，P 為圓內一點且 OP ＝ 6，請問通過 P 點的所有弦中，「最短的弦」長度為多少？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 110 }, r = 75, P = { x: 180, y: 145 };
+          SVG.circle(svg, O, r, { fill: 'rgba(37,99,235,0.05)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, { x: 114, y: 145 }, { x: 246, y: 145 }, { stroke: '#ea580c', 'stroke-width': 2.5 });
+          SVG.line(svg, O, P, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.rightAngle(svg, P, O, { x: 246, y: 145 }, 9, '#059669');
+          SVG.point(svg, O, 'O', { x: 0, y: -14 }, '#2563eb');
+          SVG.point(svg, P, 'P', { x: 14, y: 12 }, '#ea580c');
+        },
+        options: ['8', '12', '16', '20'],
+        answer: 2,
+        explain: '離圓心越遠的弦越短，故過 P 點且垂直 OP 的弦最短！此時弦心距就是 OP ＝ 6，半弦長 ＝ √(10²−6²) ＝ 8，最短弦長 ＝ 8 × 2 ＝ 16。'
       }
     ]
   });

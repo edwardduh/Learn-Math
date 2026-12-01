@@ -163,28 +163,95 @@
     ],
     quiz: [
       {
-        q: '已知 △ABC ∼ △DEF，且對應邊 AB : DE ＝ 2 : 5，則兩個三角形的面積比為多少？',
-        options: ['2 : 5', '4 : 10', '4 : 25', '8 : 125'],
+        q: '【會考精選】如圖，△ABC 中，DE ∥ BC。若 △ADE 面積為 9，四邊形 DBCE 面積為 16，則 AD : DB ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 24 }, B = { x: 75, y: 190 }, C = { x: 285, y: 190 };
+          var D = { x: 117, y: 124 }, E = { x: 243, y: 124 };
+          SVG.polygon(svg, [A, D, E], { fill: 'rgba(37,99,235,0.16)', stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.polygon(svg, [D, B, C, E], { fill: 'rgba(234,88,12,0.12)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.text(svg, 180, 92, '9', { fill: '#1d4ed8', 'font-size': 16 });
+          SVG.text(svg, 180, 160, '16', { fill: '#c2410c', 'font-size': 16 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: -14, y: 0 }, '#2563eb');
+          SVG.point(svg, E, 'E', { x: 14, y: 0 }, '#2563eb');
+        },
+        options: ['3 : 5', '3 : 4', '3 : 2', '9 : 16'],
         answer: 2,
-        explain: '相似三角形的面積比等於對應邊長的平方比！所以面積比 ＝ 2² : 5² ＝ 4 : 25。'
+        explain: '小心！要先算出整個 △ABC 面積 ＝ 9＋16 ＝ 25。因為 △ADE ∼ △ABC，面積比 9 : 25 ＝ 3² : 5²，所以邊長比 AD : AB ＝ 3 : 5，因此 AD : DB ＝ 3 : (5−3) ＝ 3 : 2！'
       },
       {
-        q: '兩個相似三角形的面積比為 9 : 16，若小三角形的周長為 21，則大三角形的周長為多少？',
-        options: ['28', '37.3', '49', '112'],
-        answer: 0,
-        explain: '面積比 9 : 16 ＝ 3² : 4²，所以邊長比（與周長比）＝ 3 : 4。設大三角形周長為 x，3 : 4 ＝ 21 : x，解得 x ＝ 28。'
+        q: '【會考精選】如圖，梯形 ABCD 中，AD ∥ BC，AD＝3，BC＝6，對角線交於 O。若 △AOD 面積為 4，則整個梯形 ABCD 的面積為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 135, y: 35 }, D = { x: 215, y: 35 }, B = { x: 75, y: 185 }, C = { x: 285, y: 185 };
+          var O = { x: 162, y: 85 };
+          SVG.polygon(svg, [A, D, C, B], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, C, { stroke: '#64748b', 'stroke-width': 1.8 });
+          SVG.line(svg, B, D, { stroke: '#64748b', 'stroke-width': 1.8 });
+          SVG.point(svg, A, 'A', { x: -10, y: -10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 10, y: -10 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, O, 'O', { x: 15, y: 0 }, '#ea580c');
+        },
+        options: ['20', '24', '32', '36'],
+        answer: 3,
+        explain: '△AOD ∼ △COB (邊長比 3:6＝1:2)，故 △BOC 面積 ＝ 4×2² ＝ 16。又 AO : OC ＝ 1 : 2，由等高三角形面積比等於底邊比，得 △AOB ＝ △COD ＝ 4×2 ＝ 8。總面積 ＝ 4＋16＋8＋8 ＝ 36。'
       },
       {
-        q: '同一時間下，身高 160 公分的小明影子長 80 公分，旁邊大樹的影子長 5 公尺，請問大樹高幾公尺？',
-        options: ['2.5 公尺', '8 公尺', '10 公尺', '12 公尺'],
+        q: '【會考精選】如圖，路燈高 4.5 公尺，身高 1.5 公尺的小華站在距離路燈底部 6 公尺處，請問小華在地面上的影子長幾公尺？',
+        draw: function (svg, SVG) {
+          SVG.line(svg, { x: 30, y: 185 }, { x: 330, y: 185 }, { stroke: '#64748b', 'stroke-width': 2.5 });
+          SVG.line(svg, { x: 70, y: 185 }, { x: 70, y: 40 }, { stroke: '#1e293b', 'stroke-width': 4 });
+          SVG.circle(svg, { x: 70, y: 38 }, 7, { fill: '#f59e0b', stroke: 'none' });
+          SVG.line(svg, { x: 210, y: 185 }, { x: 210, y: 136 }, { stroke: '#ea580c', 'stroke-width': 4 });
+          SVG.line(svg, { x: 70, y: 40 }, { x: 280, y: 185 }, { stroke: '#f59e0b', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+          SVG.text(svg, 50, 112, '4.5m', { fill: '#1e293b', 'font-size': 13 });
+          SVG.text(svg, 140, 202, '6m', { fill: '#2563eb', 'font-size': 13 });
+          SVG.text(svg, 245, 202, '影長 x', { fill: '#ea580c', 'font-size': 13 });
+        },
+        options: ['2 公尺', '3 公尺', '4 公尺', '4.5 公尺'],
+        answer: 1,
+        explain: '設影長為 x 公尺。由 AA 相似可知「人高 : 燈高 ＝ 影長 : (6＋x)」，即 1.5 : 4.5 ＝ x : (6＋x) → 1 : 3 ＝ x : (6＋x)，解得 3x ＝ 6＋x → x ＝ 3 公尺。'
+      },
+      {
+        q: '【會考精選】如圖，為測量河寬 AB，在岸邊測得 BC＝20 公尺、CE＝5 公尺、DE＝4 公尺，且 AB ⊥ BE、DE ⊥ BE，A、C、D 共線，則河寬 AB ＝ ？',
+        draw: function (svg, SVG) {
+          var B = { x: 110, y: 130 }, A = { x: 110, y: 30 }, C = { x: 230, y: 130 }, E = { x: 270, y: 130 }, D = { x: 270, y: 164 };
+          SVG.line(svg, { x: 50, y: 130 }, { x: 310, y: 130 }, { stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, A, B, { stroke: '#ea580c', 'stroke-width': 2.5 });
+          SVG.line(svg, D, E, { stroke: '#059669', 'stroke-width': 2.5 });
+          SVG.line(svg, A, D, { stroke: '#64748b', 'stroke-width': 1.8 });
+          SVG.rightAngle(svg, B, A, C, 9, '#1e293b');
+          SVG.rightAngle(svg, E, D, C, 9, '#1e293b');
+          SVG.point(svg, A, 'A', { x: -12, y: 0 }, '#ea580c');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, E, 'E', { x: 12, y: -10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 12, y: 8 }, '#059669');
+        },
+        options: ['12 公尺', '15 公尺', '16 公尺', '25 公尺'],
         answer: 2,
-        explain: '利用陽光平行形成的 AA 相似：身高 : 人影 ＝ 160 : 80 ＝ 2 : 1，所以樹高也是樹影的 2 倍，5 × 2 ＝ 10 公尺！'
+        explain: '因對頂角相等且皆有直角，△ABC ∼ △EDC (AA 相似)。故 AB : DE ＝ BC : CE → AB : 4 ＝ 20 : 5，解得 AB ＝ 16 公尺。'
       },
       {
-        q: '承第一題，若 △ABC ∼ △DEF 且 AB : DE ＝ 2 : 5，則 △ABC 的高與 △DEF 的對應高之比為何？',
-        options: ['2 : 5', '4 : 25', '√2 : √5', '5 : 2'],
-        answer: 0,
-        explain: '記住口訣：所有「長度類」的比（邊長、高、中線、角平分線、周長）都等於邊長比 2 : 5，只有面積比才是平方比！'
+        q: '【會考精選】如圖，△ABC 的底邊 BC＝12，高 AH＝6，在三角形內部放入一個內接正方形 DEFG（E、F 在 BC 上），則此正方形的邊長為多少？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 28 }, B = { x: 70, y: 188 }, C = { x: 290, y: 188 };
+          var D = { x: 143, y: 81 }, G = { x: 217, y: 81 }, E = { x: 143, y: 188 }, F = { x: 217, y: 188 };
+          SVG.polygon(svg, [A, B, C], { fill: 'none', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.polygon(svg, [D, G, F, E], { fill: 'rgba(5,150,105,0.18)', stroke: '#059669', 'stroke-width': 2 });
+          SVG.line(svg, A, { x: 180, y: 188 }, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: -12, y: -4 }, '#059669');
+          SVG.point(svg, G, 'G', { x: 12, y: -4 }, '#059669');
+        },
+        options: ['3', '4', '4.5', '4.8'],
+        answer: 1,
+        explain: '設正方形邊長為 x，則上方小 △ADG 的高為 6−x。因 DG ∥ BC 得 △ADG ∼ △ABC，利用「底邊比 ＝ 高的比」：x : 12 ＝ (6−x) : 6 → 6x ＝ 72 − 12x → 18x ＝ 72 → x ＝ 4。'
       }
     ]
   });

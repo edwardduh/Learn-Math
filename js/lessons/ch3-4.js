@@ -123,28 +123,86 @@
     ],
     quiz: [
       {
-        q: '在 △ABC 中，G 為重心，AD 為 BC 邊上的中線。若 AG ＝ 10，則 GD ＝ ？',
-        options: ['5', '10', '15', '20'],
-        answer: 0,
-        explain: '重心將中線分成 2 : 1 的兩段！頂點到重心 AG : 重心到對邊中點 GD ＝ 2 : 1，所以 GD ＝ 10 ÷ 2 ＝ 5。'
+        q: '【會考精選】如圖，△ABC 中，兩中線 BD、CE 交於重心 G，連接 DE。若 △GDE 的面積為 2，則 △ABC 的面積為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 26 }, B = { x: 75, y: 188 }, C = { x: 285, y: 188 };
+          var D = { x: 232, y: 107 }, E = { x: 128, y: 107 }, G = { x: 180, y: 134 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, D, { stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.line(svg, C, E, { stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.polygon(svg, [G, D, E], { fill: 'rgba(234,88,12,0.22)', stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 14, y: 0 }, '#2563eb');
+          SVG.point(svg, E, 'E', { x: -14, y: 0 }, '#2563eb');
+          SVG.point(svg, G, 'G', { x: 0, y: 14 }, '#ea580c');
+        },
+        options: ['12', '18', '24', '36'],
+        answer: 2,
+        explain: 'D、E 為中點，故 DE ∥ BC 且 DE ＝ ½ BC，因此 △GDE ∼ △GBC（邊長比 1:2），面積比 ＝ 1:4，所以 △GBC 面積 ＝ 2 × 4 ＝ 8。又重心性質 △GBC ＝ ⅓ △ABC，故 △ABC ＝ 8 × 3 ＝ 24！'
       },
       {
-        q: '已知 △ABC 的面積為 48，G 為重心，D、E、F 分別為三邊中點，請問 △GBD（六小塊之一）的面積為多少？',
+        q: '【會考精選】如圖，平行四邊形 ABCD 的面積為 48，E 為 BC 中點，對角線 BD 交 AE 於 P，則 △ABP 的面積為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 110, y: 40 }, D = { x: 285, y: 40 }, B = { x: 65, y: 175 }, C = { x: 240, y: 175 };
+          var E = { x: 152, y: 175 }, P = { x: 125, y: 130 };
+          SVG.polygon(svg, [A, D, C, B], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, D, { stroke: '#64748b', 'stroke-width': 1.8 });
+          SVG.line(svg, A, E, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.polygon(svg, [A, B, P], { fill: 'rgba(234,88,12,0.18)', stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: -10, y: -10 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 10, y: -10 }, '#1e293b');
+          SVG.point(svg, E, 'E', { x: 0, y: 14 }, '#059669');
+          SVG.point(svg, P, 'P', { x: -12, y: -6 }, '#ea580c');
+        },
         options: ['6', '8', '12', '16'],
         answer: 1,
-        explain: '三條中線會把三角形面積 6 等分！所以每一小塊的面積 ＝ 48 ÷ 6 ＝ 8。'
+        explain: '連對角線 AC 交 BD 於 O（O 為 AC 中點），則在 △ABC 中，AE 與 BO 皆為中線，交點 P 就是 △ABC 的重心！△ABC ＝ 48÷2 ＝ 24，故 △ABP ＝ ⅓ △ABC ＝ 8！'
       },
       {
-        q: '承上題，若 △ABC 的面積為 48，G 為重心，則 △ABG 的面積為多少？',
-        options: ['8', '12', '16', '24'],
+        q: '【會考精選】△ABC 中，兩中線 AD、BE 互相垂直於重心 G。若 AD＝9、BE＝12，則 △ABC 的面積為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 150, y: 28 }, B = { x: 75, y: 175 }, C = { x: 285, y: 175 };
+          var D = { x: 180, y: 175 }, E = { x: 218, y: 102 }, G = { x: 170, y: 126 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, D, { stroke: '#2563eb', 'stroke-width': 2 });
+          SVG.line(svg, B, E, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.rightAngle(svg, G, A, B, 9, '#059669');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, G, 'G', { x: 14, y: 10 }, '#059669');
+        },
+        options: ['36', '54', '72', '108'],
         answer: 2,
-        explain: '連接 GA、GB、GC 會把三角形面積 3 等分（△ABG 剛好佔 6 小塊中的 2 塊），所以面積 ＝ 48 ÷ 3 ＝ 16！'
+        explain: '由重心 2:1 性質得 AG ＝ ⅔×9 ＝ 6，BG ＝ ⅔×12 ＝ 8。因為 AD ⊥ BE，△ABG 為直角三角形，面積 ＝ ½×6×8 ＝ 24。故 △ABC ＝ 24 × 3 ＝ 72！'
       },
       {
-        q: '若一個直角三角形的斜邊長為 18，G 為重心，則重心 G 到直角頂點的距離為何？',
-        options: ['3', '6', '9', '12'],
+        q: '【會考精選】直角 △ABC 中，∠B＝90°，AB＝9，BC＝12。若 O 為外心、G 為重心，則 OG 的距離為何？',
+        draw: function (svg, SVG) {
+          var B = { x: 95, y: 175 }, A = { x: 95, y: 45 }, C = { x: 265, y: 175 };
+          var O = { x: 180, y: 110 }, G = { x: 152, y: 132 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.05)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, O, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.rightAngle(svg, B, A, C, 10, '#1e293b');
+          SVG.point(svg, A, 'A', { x: -12, y: 0 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, O, 'O', { x: 12, y: -10 }, '#2563eb');
+          SVG.point(svg, G, 'G', { x: 10, y: 12 }, '#ea580c');
+        },
+        options: ['2.5', '3', '5', '7.5'],
+        answer: 0,
+        explain: '斜邊 AC ＝ √(9²＋12²) ＝ 15，外心 O 在斜邊中點，故中線 BO ＝ 15÷2 ＝ 7.5。重心 G 在中線 BO 上，且 BG : GO ＝ 2 : 1，所以 OG ＝ ⅓ BO ＝ 7.5 ÷ 3 ＝ 2.5！'
+      },
+      {
+        q: '【會考精選】等腰 △ABC 中，AB＝AC＝10，BC＝12，O 為外心、G 為重心，則兩心距離 OG ＝ ？',
+        options: ['5/6', '11/12', '1', '4/3'],
         answer: 1,
-        explain: '直角三角形斜邊上的中線長 ＝ 斜邊的一半 ＝ 18 ÷ 2 ＝ 9。重心到直角頂點佔這條中線的 ⅔，所以距離 ＝ 9 × ⅔ ＝ 6！'
+        explain: '作底邊高 AD，BD＝6 → AD＝8。重心 G 在 AD 上且 AG ＝ ⅔×8 ＝ 16/3。外心 O 亦在 AD 上，設 OA＝R，R²＝6²＋(8−R)² → R＝25/4。故 OG ＝ OA − AG ＝ 25/4 − 16/3 ＝ 11/12。'
       }
     ]
   });

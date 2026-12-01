@@ -151,28 +151,103 @@
     ],
     quiz: [
       {
-        q: '在 △ABC 中，DE ∥ BC，若 AD ＝ 4，DB ＝ 6，AE ＝ 6，則 EC ＝ ？',
-        options: ['4', '8', '9', '10'],
+        q: '【會考精選】如圖，梯形 ABCD 中，AD ∥ BC，AD＝8，BC＝14。若 E、F 分別為 AB、CD 的中點，且 EF 交 AC 於 P、交 BD 於 Q，則 PQ ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 120, y: 40 }, D = { x: 220, y: 40 }, B = { x: 70, y: 180 }, C = { x: 290, y: 180 };
+          var E = { x: 95, y: 110 }, F = { x: 255, y: 110 };
+          var P = { x: 205, y: 110 }, Q = { x: 145, y: 110 };
+          SVG.polygon(svg, [A, D, C, B], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, C, { stroke: '#64748b', 'stroke-width': 1.5 });
+          SVG.line(svg, B, D, { stroke: '#64748b', 'stroke-width': 1.5 });
+          SVG.line(svg, E, F, { stroke: '#059669', 'stroke-width': 2 });
+          SVG.line(svg, Q, P, { stroke: '#ea580c', 'stroke-width': 4 });
+          SVG.point(svg, A, 'A', { x: -10, y: -12 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 10, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 12 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 12 }, '#1e293b');
+          SVG.point(svg, E, 'E', { x: -14, y: 0 }, '#059669');
+          SVG.point(svg, F, 'F', { x: 14, y: 0 }, '#059669');
+          SVG.point(svg, Q, 'Q', { x: 0, y: -13 }, '#ea580c');
+          SVG.point(svg, P, 'P', { x: 0, y: -13 }, '#ea580c');
+        },
+        options: ['2', '3', '4', '6'],
+        answer: 1,
+        explain: '由兩邊中點連線性質：在 △ABC 中 EP ＝ ½ BC ＝ 7；在 △ABD 中 EQ ＝ ½ AD ＝ 4。因此 PQ ＝ EP − EQ ＝ 7 − 4 ＝ 3。'
+      },
+      {
+        q: '【會考精選】如圖，△ABC 中，DE ∥ BC 且 EF ∥ CD（F 在 AB 上）。若 AF＝4，FD＝6，則 DB ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 24 }, B = { x: 60, y: 196 }, C = { x: 300, y: 196 };
+          var F = { x: 155, y: 60 }, D = { x: 118, y: 112 }, E = { x: 242, y: 112 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, D, E, { stroke: '#059669', 'stroke-width': 2.2 });
+          SVG.line(svg, C, D, { stroke: '#64748b', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.line(svg, E, F, { stroke: '#2563eb', 'stroke-width': 2.2 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -14, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 14, y: 10 }, '#1e293b');
+          SVG.point(svg, F, 'F', { x: -14, y: -4 }, '#2563eb');
+          SVG.point(svg, D, 'D', { x: -14, y: 0 }, '#059669');
+          SVG.point(svg, E, 'E', { x: 14, y: 0 }, '#059669');
+        },
+        options: ['9', '12', '15', '18'],
         answer: 2,
-        explain: '因為 DE ∥ BC，由平行線截比例線段性質可得 AD : DB ＝ AE : EC，即 4 : 6 ＝ 6 : EC，交叉相乘得 4×EC ＝ 36，所以 EC ＝ 9。'
+        explain: '先看 △ADC 中 EF ∥ CD，得 AE : EC ＝ AF : FD ＝ 4 : 6 ＝ 2 : 3。再看 △ABC 中 DE ∥ BC，得 AD : DB ＝ AE : EC ＝ 2 : 3。因為 AD ＝ 4＋6 ＝ 10，所以 10 : DB ＝ 2 : 3，解得 DB ＝ 15。'
       },
       {
-        q: '承上題，若 DE ∥ BC，AD ＝ 3，AB ＝ 9，BC ＝ 12，則 DE ＝ ？',
-        options: ['3', '4', '6', '8'],
+        q: '【會考精選】△ABC 的三邊長分別為 10、12、14。若 D、E、F 分別為三邊中點，G、H、I 又分別為 △DEF 的三邊中點，則 △GHI 的周長為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 24 }, B = { x: 70, y: 190 }, C = { x: 290, y: 190 };
+          var D = { x: 125, y: 107 }, E = { x: 235, y: 107 }, F = { x: 180, y: 190 };
+          var G = { x: 180, y: 107 }, H = { x: 152, y: 148 }, I = { x: 208, y: 148 };
+          SVG.polygon(svg, [A, B, C], { fill: 'none', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.polygon(svg, [D, E, F], { fill: 'rgba(37,99,235,0.1)', stroke: '#2563eb', 'stroke-width': 1.8 });
+          SVG.polygon(svg, [G, H, I], { fill: 'rgba(234,88,12,0.2)', stroke: '#ea580c', 'stroke-width': 1.8 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+        },
+        options: ['4.5', '9', '12', '18'],
         answer: 1,
-        explain: '要注意要用「上 : 全 ＝ 中 : 底」！AD : AB ＝ DE : BC，即 3 : 9 ＝ DE : 12，約分後 1 : 3 ＝ DE : 12，所以 DE ＝ 4。'
+        explain: '每連接一次三邊中點，新三角形的周長就會變成原來的一半！△ABC 周長 ＝ 10＋12＋14 ＝ 36 → △DEF 周長 ＝ 18 → △GHI 周長 ＝ 9。'
       },
       {
-        q: '在 △ABC 中，D、E 分別為 AB、AC 的中點，若 BC ＝ 18，則 DE ＝ ？',
-        options: ['6', '9', '12', '36'],
+        q: '【會考精選】如圖，△ABC 中，BD 平分 ∠ABC 交 AC 於 D，過 D 作 DE ∥ BC 交 AB 於 E。若 AB＝12，BC＝8，則 DE ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 160, y: 25 }, B = { x: 70, y: 190 }, C = { x: 290, y: 190 };
+          var E = { x: 106, y: 124 }, D = { x: 238, y: 124 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, E, D, { stroke: '#059669', 'stroke-width': 2.5 });
+          SVG.line(svg, B, D, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.angleArc(svg, B, E, D, 20, '#ea580c', 'rgba(234,88,12,0.2)');
+          SVG.angleArc(svg, B, D, C, 24, '#ea580c', 'rgba(234,88,12,0.2)');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, E, 'E', { x: -14, y: -4 }, '#059669');
+          SVG.point(svg, D, 'D', { x: 14, y: -4 }, '#059669');
+        },
+        options: ['4', '4.8', '5', '6'],
         answer: 1,
-        explain: '由三角形兩邊中點連線性質可知，DE 平行 BC 且 DE 長度剛好是底邊 BC 的一半，所以 DE ＝ 18 ÷ 2 ＝ 9。'
+        explain: '因 DE ∥ BC，內錯角 ∠EDB ＝ ∠DBC ＝ ∠EBD，故 △EBD 為等腰三角形，EB ＝ DE。設 DE ＝ x，則 AE ＝ 12−x。由平行線比例 AE : AB ＝ DE : BC 得 (12−x) : 12 ＝ x : 8，解得 20x ＝ 96，x ＝ 4.8。'
       },
       {
-        q: '下列哪一組條件「一定」能保證 △ABC 中的截線 DE 平行底邊 BC？',
-        options: ['AD＝2, DB＝3, AE＝3, EC＝2', 'AD＝4, DB＝6, AE＝6, EC＝9', 'AD＝4, AB＝8, DE＝5, BC＝10', '∠A＝60°, AD＝AE'],
+        q: '【會考精選】如圖，四邊形 ABCD 的兩對角線 AC＝16，BD＝12 且 AC ⊥ BD。若 E、F、G、H 分別為四邊中點，則四邊形 EFGH 的面積為何？',
+        draw: function (svg, SVG) {
+          var A = { x: 150, y: 24 }, B = { x: 60, y: 120 }, C = { x: 190, y: 196 }, D = { x: 295, y: 95 };
+          var E = { x: 105, y: 72 }, F = { x: 125, y: 158 }, G = { x: 242, y: 145 }, H = { x: 222, y: 60 };
+          SVG.polygon(svg, [A, B, C, D], { fill: 'none', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, C, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.line(svg, B, D, { stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.polygon(svg, [E, F, G, H], { fill: 'rgba(5,150,105,0.16)', stroke: '#059669', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 0 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 0, y: 14 }, '#1e293b');
+          SVG.point(svg, D, 'D', { x: 14, y: 0 }, '#1e293b');
+        },
+        options: ['24', '48', '96', '192'],
         answer: 1,
-        explain: '檢查左邊比 AD : DB ＝ 4 : 6 ＝ 2 : 3，右邊比 AE : EC ＝ 6 : 9 ＝ 2 : 3。因為兩側截比例相等，所以 DE 必平行 BC！（選項 C 只有上:全與中:底相等，在一般情況下不一定平行）'
+        explain: '由中點連線性質：EF ∥ AC 且 EF ＝ ½ AC ＝ 8；FG ∥ BD 且 FG ＝ ½ BD ＝ 6。又因 AC ⊥ BD，所以 EF ⊥ FG，EFGH 為長方形，面積 ＝ 8 × 6 ＝ 48。'
       }
     ]
   });

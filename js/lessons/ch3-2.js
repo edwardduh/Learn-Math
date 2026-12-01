@@ -128,28 +128,80 @@
     ],
     quiz: [
       {
-        q: '三角形的外心是哪三條線的交點？',
-        options: ['三條中線', '三條內角平分線', '三邊的中垂線', '三邊上的高'],
-        answer: 2,
-        explain: '外心是「三邊中垂線」的交點！因為中垂線上的點到兩端點等距，所以外心到三個頂點等距離。'
-      },
-      {
-        q: '若一個鈍角三角形的三邊長分別為 5、7、10，請問它的外心會落在哪裡？',
-        options: ['三角形內部', '最長邊的中點上', '三角形外部', '最短邊的中點上'],
-        answer: 2,
-        explain: '銳角三角形的外心在內部；直角三角形在斜邊中點；鈍角三角形的外心一定落在三角形的「外部」！'
-      },
-      {
-        q: '直角三角形的三邊長為 6、8、10，請問此三角形的外接圓半徑 R 為多少？',
-        options: ['2', '4', '5', '10'],
-        answer: 2,
-        explain: '直角三角形的外心剛好在斜邊中點，所以外接圓半徑 R ＝ 斜邊長的一半 ＝ 10 ÷ 2 ＝ 5！'
-      },
-      {
-        q: '已知 O 為銳角 △ABC 的外心，若 OA ＝ 7，則 OB ＋ OC ＝ ？',
-        options: ['7', '14', '21', '無法確定'],
+        q: '【會考精選】若 O 為銳角 △ABC 的外心，且 ∠BOC ＝ 130°，則 ∠BAC ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 115 }, r = 74;
+          var A = { x: 165, y: 42 }, B = { x: 114, y: 150 }, C = { x: 246, y: 150 };
+          SVG.circle(svg, O, r, { fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, O, B, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, O, C, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, O, 'O', { x: 0, y: -14 }, '#ea580c');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+        },
+        options: ['50°', '65°', '100°', '130°'],
         answer: 1,
-        explain: '外心到三個頂點等距離（皆為外接圓半徑），所以 OA ＝ OB ＝ OC ＝ 7，因此 OB ＋ OC ＝ 7 ＋ 7 ＝ 14。'
+        explain: 'O 為外接圓圓心，故圓心角 ∠BOC ＝ 130° 對劣弧 BC，而圓周角 ∠BAC 也對同一段劣弧 BC，所以 ∠BAC ＝ ½ ∠BOC ＝ 65°。'
+      },
+      {
+        q: '【會考精選】如圖，O 為鈍角 △ABC 的外心，若 ∠BAC ＝ 115°，則 ∠BOC ＝ ？',
+        draw: function (svg, SVG) {
+          var O = { x: 180, y: 125 }, r = 72;
+          var A = { x: 180, y: 53 }, B = { x: 120, y: 86 }, C = { x: 245, y: 95 };
+          SVG.circle(svg, O, r, { fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, O, B, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.line(svg, O, C, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, O, 'O', { x: 0, y: 16 }, '#ea580c');
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: -6 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: -6 }, '#1e293b');
+        },
+        options: ['65°', '115°', '130°', '230°'],
+        answer: 2,
+        explain: '小心鈍角三角形陷阱！外接圓上，∠BAC＝115° 所對的是「優弧 BC」＝ 230°，所以「劣弧 BC」＝ 360° − 230° ＝ 130°。因此 ∠BOC ＝ 130°（不是 230°）。'
+      },
+      {
+        q: '【會考精選】如圖，等腰 △ABC 中，AB＝AC＝13，BC＝10，O 為 △ABC 的外心，則其外接圓半徑 R ＝ ？',
+        draw: function (svg, SVG) {
+          var A = { x: 180, y: 24 }, B = { x: 105, y: 185 }, C = { x: 255, y: 185 };
+          var D = { x: 180, y: 185 }, O = { x: 180, y: 112 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, A, D, { stroke: '#059669', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+          SVG.line(svg, O, B, { stroke: '#ea580c', 'stroke-width': 2 });
+          SVG.point(svg, A, 'A', { x: 0, y: -12 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, O, 'O', { x: 14, y: 0 }, '#ea580c');
+          SVG.point(svg, D, 'D', { x: 0, y: 14 }, '#059669');
+        },
+        options: ['6.5', '169/24', '144/13', '12'],
+        answer: 1,
+        explain: '作底邊的高 AD，BD＝5，由畢氏定理得 AD＝12。設外接圓半徑 OA＝OB＝R，則 OD＝12−R。在直角 △OBD 中：R² ＝ 5² ＋ (12−R)² → R² ＝ 25＋144−24R＋R² → 24R ＝ 169 → R ＝ 169/24。'
+      },
+      {
+        q: '【會考精選】直角 △ABC 中，∠B＝90°，AB＝8，BC＝6，O 為外心，則 BO ＝ ？',
+        draw: function (svg, SVG) {
+          var B = { x: 100, y: 180 }, A = { x: 100, y: 50 }, C = { x: 260, y: 180 }, O = { x: 180, y: 115 };
+          SVG.polygon(svg, [A, B, C], { fill: 'rgba(37,99,235,0.06)', stroke: '#1e293b', 'stroke-width': 2 });
+          SVG.line(svg, B, O, { stroke: '#ea580c', 'stroke-width': 2.2 });
+          SVG.rightAngle(svg, B, A, C, 10, '#059669');
+          SVG.point(svg, A, 'A', { x: -12, y: 0 }, '#1e293b');
+          SVG.point(svg, B, 'B', { x: -12, y: 10 }, '#1e293b');
+          SVG.point(svg, C, 'C', { x: 12, y: 10 }, '#1e293b');
+          SVG.point(svg, O, 'O', { x: 12, y: -10 }, '#ea580c');
+        },
+        options: ['3', '4', '5', '10'],
+        answer: 2,
+        explain: '斜邊 AC ＝ √(8²＋6²) ＝ 10。因為直角三角形的外心在斜邊中點，且外心到三頂點等距，所以 BO ＝ OA ＝ OC ＝ ½ AC ＝ 5！'
+      },
+      {
+        q: '【會考精選】坐標平面上，已知 A(0, 0)、B(6, 0)、C(0, 8)，則 △ABC 的外心坐標為何？',
+        options: ['(2, 8/3)', '(3, 4)', '(4, 3)', '(3, 3)'],
+        answer: 1,
+        explain: 'A(0,0)、B(6,0)、C(0,8) 形成 ∠A＝90° 的直角三角形，斜邊為 BC。直角三角形的外心在斜邊中點，所以外心 ＝ ((6＋0)÷2, (0＋8)÷2) ＝ (3, 4)。'
       }
     ]
   });
