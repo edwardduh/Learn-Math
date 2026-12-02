@@ -729,6 +729,50 @@ button {
   color: var(--text-main);
 }
 
+.quiz-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.challenge-section {
+  max-width: 1160px;
+  padding: 0;
+  margin: 0;
+}
+
+.challenge-section .quiz-container {
+  border-top: 4px solid var(--amber);
+}
+
+.quiz-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.quiz-year-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--amber-soft);
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.quiz-topic-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .quiz-score-bar {
   display: flex;
   align-items: center;
