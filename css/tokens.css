@@ -1,0 +1,92 @@
+/* Hallmark · built: Hallmark · redesign: full · shape: Index-First · genre: editorial · theme: Almanac (deal: manual) · posture: restrained · hero: Banner · nav: edge-aligned · footer: colophon · imagery: none · signature: tabular syllabus ledger sheet beside banner head · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, a syllabus index can read generic; anchored with live dual-subject unit ledger and printed exam sheets */
+/* Hallmark · waive 24b · three optical padding nudges on compact quiz buttons and tabular badges to fit 1280x800 syllabus sheet cleanly */
+
+:root {
+  /* Almanac slate paper, printed sheet & blue-black ink (OKLCH, hue 245) */
+  --color-paper: oklch(88% 0.012 245);
+  --color-paper-2: oklch(83.5% 0.013 245);
+  --color-paper-3: oklch(79% 0.014 245);
+  --color-sheet: oklch(95.5% 0.006 245);
+  --color-ink: oklch(17% 0.022 245);
+  --color-ink-2: oklch(26% 0.018 245);
+  --color-muted: oklch(40% 0.016 245);
+  --color-rule: oklch(75% 0.013 242);
+  --color-rule-2: oklch(30% 0.020 245);
+
+  /* Almanac chart magenta signal + semantic status tones */
+  --color-accent: oklch(45% 0.180 350);
+  --color-accent-2: oklch(37% 0.160 350);
+  --color-accent-ink: oklch(97% 0.006 245);
+  --color-focus: oklch(46% 0.190 350);
+
+  --color-done: oklch(41% 0.125 162);
+  --color-done-bg: oklch(92% 0.032 162);
+  --color-warn: oklch(46% 0.140 30);
+  --color-warn-bg: oklch(93% 0.030 30);
+  --color-note-bg: oklch(92% 0.024 85);
+  --color-note: oklch(38% 0.095 75);
+
+  /* Offline-safe font stacks (GEMINI.md: zero external CDN) */
+  --font-display: "Hanken Grotesk", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Typography scale */
+  --text-display: clamp(2.35rem, 4.2vw, 3.75rem);
+  --text-display-s: clamp(1.85rem, 3vw, 2.75rem);
+  --text-section: clamp(1.65rem, 2.6vw, 2.25rem);
+  --text-title: 1.25rem;
+  --text-lead: 1.1875rem;
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+
+  --tracking-display: -0.025em;
+  --display-weight: 600;
+
+  /* Spacing scale */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 120px;
+
+  --section-gap-s: 64px;
+  --section-gap: 96px;
+  --section-gap-l: 120px;
+
+  /* Grid & containment */
+  --container: 1360px;
+  --gutter: clamp(16px, 4vw, 64px);
+  --gap-columns: 32px;
+
+  /* Almanac square surfaces & two rule weights */
+  --radius-card: 0px;
+  --radius-pill: 2px;
+  --rule-hair: 1px;
+  --rule-bar: 2px;
+  --shadow-card: none;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+}
+
+/* 理化模式微調焦點強調色至海圖青（維持 Almanac 石板紙與墨色基底） */
+body.theme-science {
+  --color-accent: oklch(43% 0.115 190);
+  --color-accent-2: oklch(35% 0.105 190);
+  --color-focus: oklch(44% 0.130 190);
+}

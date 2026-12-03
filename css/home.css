@@ -1,0 +1,846 @@
+/* Hallmark · Almanac index layout & CAP challenge sheet · token-only rules */
+
+/* ---------- 頁首導覽列 (Masthead) ---------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  background-color: var(--color-paper);
+  border-bottom: var(--rule-bar) solid var(--color-ink);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 64px;
+  padding-block: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.masthead-brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  text-decoration: none;
+  letter-spacing: var(--tracking-display);
+}
+
+.edition-note {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.subject-switcher {
+  display: inline-flex;
+  align-items: center;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sheet);
+  padding: var(--space-3xs);
+  gap: var(--space-3xs);
+}
+
+.subject-tab {
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-lg);
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.subject-tab:hover {
+  background-color: var(--color-paper-2);
+}
+
+.subject-tab.active {
+  background-color: var(--color-ink);
+  color: var(--color-sheet);
+}
+
+.nav-jump-link {
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  padding-block: var(--space-xs);
+  white-space: nowrap;
+}
+
+/* ---------- Hero Banner + Syllabus Ledger Sheet ---------- */
+.hero-banner {
+  padding-block: var(--space-xl) var(--space-2xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.hero-copy {
+  grid-column: 1 / 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
+}
+
+.hero-copy h1 {
+  font-size: var(--text-display);
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.hero-lead {
+  font-size: var(--text-lead);
+  color: var(--color-ink-2);
+  max-width: 46ch;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+}
+
+.btn--quiet {
+  background-color: transparent;
+  border-color: var(--color-rule-2);
+  color: var(--color-ink);
+}
+
+.btn--quiet:hover {
+  background-color: var(--color-paper-2);
+}
+
+.hero-sheet {
+  grid-column: 8 / 13;
+  background-color: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding: var(--space-lg);
+}
+
+.hero-sheet-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  margin-bottom: var(--space-sm);
+}
+
+.hero-sheet-title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+.progress-summary {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  color: var(--color-accent);
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ledger-table th {
+  font-weight: var(--display-weight);
+  color: var(--color-muted);
+  text-align: left;
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger-table th.num,
+.ledger-table td.num {
+  text-align: right;
+}
+
+.ledger-table td {
+  padding-block: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-ink-2);
+}
+
+.ledger-table tr:last-child td {
+  border-bottom: none;
+}
+
+.ledger-table a {
+  font-weight: var(--display-weight);
+}
+
+/* ---------- 課程主體區 ---------- */
+.subject-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Composition A: Split Sheet (章節左欄標題 + 右側印刷清單表) */
+.chapter-split {
+  padding-block: var(--section-gap-s);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.chapter-aside {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.chapter-aside h2 {
+  font-size: var(--text-section);
+}
+
+.chapter-meta {
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  max-width: 34ch;
+}
+
+.chapter-count {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  padding-top: var(--space-xs);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.chapter-sheet-body {
+  grid-column: 5 / 13;
+  background-color: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+/* 橫向索引列 (Rows) */
+.lesson-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-lg) var(--space-lg);
+  text-decoration: none;
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.lesson-row:last-child {
+  border-bottom: none;
+}
+
+.lesson-row:hover {
+  background-color: var(--color-paper);
+}
+
+.lesson-code {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  color: var(--color-accent);
+}
+
+.lesson-info {
+  min-width: 0;
+}
+
+.lesson-info h3 {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-2xs);
+}
+
+.lesson-info p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  max-width: 58ch;
+}
+
+.lesson-status {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  padding: var(--space-2xs) var(--space-xs);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.lesson-status.done {
+  background-color: var(--color-done-bg);
+  border-color: var(--color-done);
+  color: var(--color-done);
+  font-weight: var(--display-weight);
+}
+
+.lesson-cta {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+/* Composition B: Tinted Well Band (paper-2 帶狀底色 + 格線單元欄) */
+.chapter-well {
+  background-color: var(--color-paper-2);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding-block: var(--section-gap-s);
+}
+
+.chapter-head-bar {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap-columns);
+  align-items: end;
+  padding-bottom: var(--space-lg);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+  margin-bottom: var(--space-xl);
+}
+
+.chapter-head-bar h2 {
+  grid-column: 1 / 7;
+  font-size: var(--text-section);
+}
+
+.chapter-head-bar .chapter-meta {
+  grid-column: 7 / 11;
+}
+
+.chapter-head-bar .chapter-count {
+  grid-column: 11 / 13;
+  text-align: right;
+  border-top: none;
+  padding-top: 0;
+}
+
+.well-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.well-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.lesson-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.lesson-cell:hover {
+  background-color: var(--color-paper);
+}
+
+.lesson-cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.lesson-cell h3 {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-xs);
+}
+
+.lesson-cell p {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Composition C: Full Sheet 2x2 / 3-col Ruled Grid */
+.chapter-sheet-band {
+  padding-block: var(--section-gap-s);
+}
+
+.sheet-matrix {
+  background-color: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+}
+
+.sheet-matrix-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  padding: var(--space-lg);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.sheet-matrix-head h2 {
+  font-size: var(--text-section);
+}
+
+.matrix-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.matrix-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.matrix-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  text-decoration: none;
+  color: var(--color-ink);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.matrix-grid-2 .matrix-cell:nth-child(2n) {
+  border-right: none;
+}
+
+.matrix-grid-3 .matrix-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.matrix-cell:hover {
+  background-color: var(--color-paper);
+}
+
+/* ---------- 綜合會考挑戰 (Almanac Exam Sheet，扁平化無雙層卡片) ---------- */
+.challenge-wrap {
+  padding-block: var(--section-gap-s) var(--section-gap);
+}
+
+.quiz-section.challenge-section {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.quiz-section.challenge-section .quiz-container {
+  background-color: transparent;
+  border: none;
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl) 0 0;
+  box-shadow: var(--shadow-card);
+}
+
+.quiz-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  border-bottom: var(--rule-bar) solid var(--color-rule-2);
+}
+
+.quiz-title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+}
+
+.quiz-subtitle {
+  margin-top: var(--space-xs);
+  font-size: var(--text-md);
+  color: var(--color-muted);
+  max-width: 60ch;
+}
+
+.quiz-score-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.quiz-score-pill {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sheet);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+}
+
+.quiz-score-bar .ctrl-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sheet);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-score-bar .ctrl-btn:hover {
+  background-color: var(--color-paper-2);
+}
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-columns);
+}
+
+.quiz-card {
+  background-color: var(--color-sheet);
+  border-top: var(--rule-bar) solid var(--color-rule-2);
+  border-inline: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.quiz-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.quiz-year-badge {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-note-bg);
+  color: var(--color-note);
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+}
+
+.quiz-topic-badge {
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  font-size: var(--text-sm);
+}
+
+.quiz-q-title {
+  font-size: var(--text-md);
+  font-weight: var(--display-weight);
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.quiz-q-num {
+  display: inline-block;
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  padding: 2px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-ink);
+  color: var(--color-sheet);
+  font-size: var(--text-sm);
+  margin-right: var(--space-xs);
+}
+
+.quiz-figure {
+  width: 100%;
+  max-width: 360px;
+  margin-inline: auto;
+  background-color: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.quiz-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.quiz-opt-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 6px var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid var(--color-rule);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  text-align: left;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background-color: var(--color-paper-2);
+  border-color: var(--color-ink);
+}
+
+.quiz-opt-btn:disabled {
+  cursor: default;
+}
+
+.quiz-opt-btn.correct,
+.quiz-opt-btn.reveal-correct {
+  background-color: var(--color-done-bg);
+  border-color: var(--color-done);
+  color: var(--color-done);
+}
+
+.quiz-opt-btn.wrong {
+  background-color: var(--color-warn-bg);
+  border-color: var(--color-warn);
+  color: var(--color-warn);
+}
+
+.quiz-explanation {
+  display: none;
+  padding: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  border-left: var(--rule-bar) solid var(--color-done);
+  background-color: var(--color-done-bg);
+  color: var(--color-ink);
+}
+
+.quiz-explanation.is-wrong {
+  border-left-color: var(--color-warn);
+  background-color: var(--color-warn-bg);
+}
+
+.quiz-explanation.visible {
+  display: block;
+}
+
+.quiz-exp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+  font-weight: var(--display-weight);
+}
+
+.quiz-speak-btn {
+  min-height: 36px;
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: var(--rule-hair) solid currentColor;
+  background-color: var(--color-sheet);
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--display-weight);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-speak-btn:hover {
+  background-color: var(--color-paper);
+}
+
+/* ---------- 頁尾 (Colophon) ---------- */
+.colophon {
+  background-color: var(--color-paper-2);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  padding-block: var(--space-xl);
+}
+
+.colophon-grid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.colophon-note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  max-width: 56ch;
+}
+
+.colophon-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* ---------- 響應式斷點 (平板與手機) ---------- */
+@media (max-width: 960px) {
+  .hero-copy {
+    grid-column: 1 / -1;
+  }
+
+  .hero-sheet {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-aside {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-sheet-body {
+    grid-column: 1 / -1;
+  }
+
+  .chapter-head-bar h2,
+  .chapter-head-bar .chapter-meta,
+  .chapter-head-bar .chapter-count {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .well-grid-3,
+  .matrix-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .matrix-grid-3 .matrix-cell:nth-child(3n) {
+    border-right: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .matrix-grid-3 .matrix-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .quiz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    position: static;
+  }
+
+  .lesson-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xs);
+    padding: var(--space-md);
+  }
+
+  .well-grid-2,
+  .well-grid-3,
+  .matrix-grid-2,
+  .matrix-grid-3,
+  .quiz-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix-cell {
+    border-right: none;
+  }
+}

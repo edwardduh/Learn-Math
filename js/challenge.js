@@ -295,7 +295,7 @@
       id: 'cap-challenge-section',
       sectionClass: 'challenge-section',
       mountEl: mountEl,
-      title: '🏆 綜合會考挑戰（10 題歷屆跨單元壓軸實戰）',
+      title: '綜合會考挑戰（10 題歷屆跨單元壓軸實戰）',
       subtitle: '精選 103～113 年國中教育會考跨章節綜合幾何題，每題整合 2 個以上核心觀念並附圖形與詳解。'
     });
   }

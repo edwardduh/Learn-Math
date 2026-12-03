@@ -131,7 +131,7 @@
       id: 'sci-cap-challenge-section',
       sectionClass: 'challenge-section sci-challenge-section',
       mountEl: mountEl,
-      title: '🧪 國九理化綜合會考挑戰（8 題跨單元實戰）',
+      title: '國九理化綜合會考挑戰（8 題跨單元實戰）',
       subtitle: '結合運動圖形、牛頓力學、能量守恆、槓桿滑輪與串並聯電路的會考風格壓軸題，皆附圖解與語音詳解。'
     });
   }

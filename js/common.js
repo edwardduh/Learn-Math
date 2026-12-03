@@ -287,7 +287,7 @@
     var resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'ctrl-btn';
-    resetBtn.textContent = '🔄 重新作答';
+    resetBtn.textContent = '重新作答';
     scoreBar.appendChild(scorePill);
     scoreBar.appendChild(resetBtn);
     header.appendChild(scoreBar);
@@ -302,7 +302,7 @@
 
     function updateScore() {
       var doneCount = Object.keys(answered).length;
-      scorePill.textContent = '已作答 ' + doneCount + ' / ' + quizList.length + ' 題 ・ 答對 ' + correctCount + ' 題';
+      scorePill.textContent = '已作答 ' + doneCount + ' / ' + quizList.length + ' 題，答對 ' + correctCount + ' 題';
     }
 
     function buildCards() {
@@ -382,7 +382,7 @@
             expBox.innerHTML =
               '<div class="quiz-exp-head">' +
                 '<span>' + (isRight ? '✓ 答對了！' : '✗ 答錯了，正確答案是 (' + labels[item.answer] + ')') + '</span>' +
-                '<button type="button" class="quiz-speak-btn">🔊 朗讀解說</button>' +
+                '<button type="button" class="quiz-speak-btn">朗讀解說</button>' +
               '</div>' +
               '<div>' + item.explain + '</div>';
 
