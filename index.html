@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>國中九年級上學期（國三上）數學動態教學</title>
+  <title>國中九年級上學期（國三上）數學・理化動態教學</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">108 課綱 ・ 國三上（第五冊）互動數學</div>
-      <h1>國中九年級上學期 數學動態教學</h1>
-      <p>用看得懂的動態幾何與互動實驗，搭配國語語音導覽與同步字幕，輕鬆掌握相似形、圓與三角形的三心！</p>
+      <div class="subject-switcher" role="tablist" aria-label="切換科目">
+        <button type="button" class="subject-tab active" id="tab-math" role="tab" aria-selected="true">📐 國九上數學</button>
+        <button type="button" class="subject-tab" id="tab-science" role="tab" aria-selected="false">🧪 國九上理化</button>
+      </div>
+      <div class="hero-badge" id="hero-badge">108 課綱 ・ 國三上（第五冊）互動數學</div>
+      <h1 id="hero-title">國中九年級上學期 數學動態教學</h1>
+      <p id="hero-desc">用看得懂的動態幾何與互動實驗，搭配國語語音導覽與同步字幕，輕鬆掌握相似形、圓與三角形的三心！</p>
       <div class="progress-summary" id="progress-summary">
         <span>📊 學習進度：0 / 10 單元完成</span>
       </div>
-      <div style="margin-top: 10px; font-size: 0.85rem; color: #cbd5e1;">教材製作日期: 2026.12.02</div>
+      <div style="margin-top: 10px; font-size: 0.85rem; color: #cbd5e1;">教材製作日期: 2026.12.03</div>
     </div>
   </header>
 
-  <main class="home-main">
+  <!-- ==================== 數學專區 ==================== -->
+  <main class="home-main" id="panel-math">
     <!-- 第一章 -->
     <section class="chapter-section">
       <div class="chapter-header">
@@ -27,7 +32,7 @@
         <span class="chapter-tag">4 個主題・含互動實驗</span>
       </div>
       <div class="lesson-grid">
-        <a class="lesson-card" href="lessons/ch1-1.html" data-lesson-id="ch1-1">
+        <a class="lesson-card" href="lessons/ch1-1.html" data-lesson-id="ch1-1" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">1-1</span>
@@ -39,7 +44,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch1-2.html" data-lesson-id="ch1-2">
+        <a class="lesson-card" href="lessons/ch1-2.html" data-lesson-id="ch1-2" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">1-2</span>
@@ -51,7 +56,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch1-3.html" data-lesson-id="ch1-3">
+        <a class="lesson-card" href="lessons/ch1-3.html" data-lesson-id="ch1-3" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">1-3</span>
@@ -63,7 +68,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch1-4.html" data-lesson-id="ch1-4">
+        <a class="lesson-card" href="lessons/ch1-4.html" data-lesson-id="ch1-4" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">1-4</span>
@@ -84,7 +89,7 @@
         <span class="chapter-tag">2 個主題・即時拖曳計算</span>
       </div>
       <div class="lesson-grid">
-        <a class="lesson-card" href="lessons/ch2-1.html" data-lesson-id="ch2-1">
+        <a class="lesson-card" href="lessons/ch2-1.html" data-lesson-id="ch2-1" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">2-1</span>
@@ -96,7 +101,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch2-2.html" data-lesson-id="ch2-2">
+        <a class="lesson-card" href="lessons/ch2-2.html" data-lesson-id="ch2-2" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">2-2</span>
@@ -117,7 +122,7 @@
         <span class="chapter-tag">4 個主題・三心動態追蹤</span>
       </div>
       <div class="lesson-grid">
-        <a class="lesson-card" href="lessons/ch3-1.html" data-lesson-id="ch3-1">
+        <a class="lesson-card" href="lessons/ch3-1.html" data-lesson-id="ch3-1" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">3-1</span>
@@ -129,7 +134,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch3-2.html" data-lesson-id="ch3-2">
+        <a class="lesson-card" href="lessons/ch3-2.html" data-lesson-id="ch3-2" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">3-2</span>
@@ -141,7 +146,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch3-3.html" data-lesson-id="ch3-3">
+        <a class="lesson-card" href="lessons/ch3-3.html" data-lesson-id="ch3-3" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">3-3</span>
@@ -153,7 +158,7 @@
           <div class="lesson-cta">開始動態學習 →</div>
         </a>
 
-        <a class="lesson-card" href="lessons/ch3-4.html" data-lesson-id="ch3-4">
+        <a class="lesson-card" href="lessons/ch3-4.html" data-lesson-id="ch3-4" data-subject="math">
           <div>
             <div class="lesson-card-top">
               <span class="lesson-code">3-4</span>
@@ -167,32 +172,289 @@
       </div>
     </section>
 
-    <!-- 綜合會考挑戰 -->
+    <!-- 數學綜合會考挑戰 -->
     <div id="challenge-mount"></div>
+  </main>
+
+  <!-- ==================== 理化專區 ==================== -->
+  <main class="home-main" id="panel-science" style="display:none;">
+    <!-- 理化第一章 -->
+    <section class="chapter-section">
+      <div class="chapter-header">
+        <h2 class="chapter-title">第一章：直線運動</h2>
+        <span class="chapter-tag sci">3 個主題・運動圖形與打點模擬</span>
+      </div>
+      <div class="lesson-grid">
+        <a class="lesson-card sci" href="lessons/sci-ch1-1.html" data-lesson-id="sci-ch1-1" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">1-1</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>時間、位置與位移</h3>
+            <p>區分路徑長與有方向性的位移，透過雙擺動畫理解單擺等時性與擺長關係。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch1-2.html" data-lesson-id="sci-ch1-2" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">1-2</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>速率、速度與打點計時器</h3>
+            <p>比較平均速率與平均速度，互動模擬打點計時器紙帶點距判讀加速與減速。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch1-3.html" data-lesson-id="sci-ch1-3" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">1-3</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>加速度與運動圖形（x-t、v-t 圖）</h3>
+            <p>即時連動初速與加速度，看懂斜率與 v-t 圖面積求位移，加上自由落體實驗。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 理化第二章 -->
+    <section class="chapter-section">
+      <div class="chapter-header">
+        <h2 class="chapter-title">第二章：力與運動</h2>
+        <span class="chapter-tag sci">3 個主題・牛頓三大定律互動</span>
+      </div>
+      <div class="lesson-grid">
+        <a class="lesson-card sci" href="lessons/sci-ch2-1.html" data-lesson-id="sci-ch2-1" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">2-1</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>牛頓第一運動定律（慣性）</h3>
+            <p>伽利略雙斜面實驗、公車啟動煞車前傾後仰解析，與不同粗糙平面滑行模擬。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch2-2.html" data-lesson-id="sci-ch2-2" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">2-2</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>牛頓第二運動定律（F＝ma）</h3>
+            <p>探究外力、質量與加速度關係，並提供滑車與懸吊砝碼 F＝(M＋m)a 實驗台。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch2-3.html" data-lesson-id="sci-ch2-3" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">2-3</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>牛頓第三運動定律與圓周運動</h3>
+            <p>滑板互推反作用力、圓周運動剪斷細繩沿切線飛出模擬與萬有引力平方反比。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 理化第三章 -->
+    <section class="chapter-section">
+      <div class="chapter-header">
+        <h2 class="chapter-title">第三章：功與能、簡單機械</h2>
+        <span class="chapter-tag sci">3 個主題・能量轉換與槓桿滑輪</span>
+      </div>
+      <div class="lesson-grid">
+        <a class="lesson-card sci" href="lessons/sci-ch3-1.html" data-lesson-id="sci-ch3-1" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">3-1</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>功與功率</h3>
+            <p>拆解有效作功與三種不作功情境，互動調整施力仰角觀察平行分力作功與功率。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch3-2.html" data-lesson-id="sci-ch3-2" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">3-2</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>動能、位能與力學能守恆</h3>
+            <p>雲霄飛車滑行即時繪製動能 Ek、重力位能 U 與總力學能長條圖消長。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch3-3.html" data-lesson-id="sci-ch3-3" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">3-3</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>槓桿原理與簡單機械</h3>
+            <p>力矩平衡槓桿計算、定滑輪 vs 動滑輪與光滑斜面，「省力不省功」視覺化證明。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 理化第四章 -->
+    <section class="chapter-section">
+      <div class="chapter-header">
+        <h2 class="chapter-title">第四章：基本靜電與電路</h2>
+        <span class="chapter-tag sci">3 個主題・電荷感應與電路模擬</span>
+      </div>
+      <div class="lesson-grid">
+        <a class="lesson-card sci" href="lessons/sci-ch4-1.html" data-lesson-id="sci-ch4-1" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">4-1</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>靜電現象與電荷</h3>
+            <p>摩擦起電電子轉移、感應起電四步驟動畫與庫侖靜電力大小互動調整。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch4-2.html" data-lesson-id="sci-ch4-2" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">4-2</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>電流、電壓與歐姆定律</h3>
+            <p>電流與電子流方向、安培計與伏特計接法，即時調整 V 與 R 看 V-I 斜率變化。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+
+        <a class="lesson-card sci" href="lessons/sci-ch4-3.html" data-lesson-id="sci-ch4-3" data-subject="science">
+          <div>
+            <div class="lesson-card-top">
+              <span class="lesson-code sci">4-3</span>
+              <span class="lesson-status">尚未完成</span>
+            </div>
+            <h3>串聯與並聯電路</h3>
+            <p>串並聯開關斷路互動實驗，比較燈泡亮度、總電阻與分壓／分流規律。</p>
+          </div>
+          <div class="lesson-cta sci">開始動態實驗 →</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 理化綜合會考挑戰 -->
+    <div id="sci-challenge-mount"></div>
   </main>
 
   <script src="js/speech.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/science-common.js"></script>
   <script src="js/challenge.js"></script>
+  <script src="js/science-challenge.js"></script>
   <script>
     (function () {
-      var cards = document.querySelectorAll('.lesson-card[data-lesson-id]');
-      var doneCount = 0;
-      cards.forEach(function (card) {
-        var id = card.getAttribute('data-lesson-id');
-        if (window.MathCourse && window.MathCourse.Progress.isDone(id)) {
-          doneCount++;
-          var statusEl = card.querySelector('.lesson-status');
-          if (statusEl) {
-            statusEl.textContent = '✓ 已完成';
-            statusEl.classList.add('done');
+      var SUBJECT_KEY = 'jr9a_active_subject_v1';
+      var tabMath = document.getElementById('tab-math');
+      var tabScience = document.getElementById('tab-science');
+      var panelMath = document.getElementById('panel-math');
+      var panelScience = document.getElementById('panel-science');
+      var badgeEl = document.getElementById('hero-badge');
+      var titleEl = document.getElementById('hero-title');
+      var descEl = document.getElementById('hero-desc');
+      var summaryEl = document.getElementById('progress-summary');
+
+      function refreshCardStatuses() {
+        var cards = document.querySelectorAll('.lesson-card[data-lesson-id]');
+        cards.forEach(function (card) {
+          var id = card.getAttribute('data-lesson-id');
+          if (window.MathCourse && window.MathCourse.Progress.isDone(id)) {
+            var statusEl = card.querySelector('.lesson-status');
+            if (statusEl) {
+              statusEl.textContent = '✓ 已完成';
+              statusEl.classList.add('done');
+            }
           }
-        }
-      });
-      var summary = document.getElementById('progress-summary');
-      if (summary) {
-        summary.innerHTML = '<span>📊 學習進度：' + doneCount + ' / ' + cards.length + ' 單元完成</span>';
+        });
       }
+
+      function updateProgress(subject) {
+        var cards = document.querySelectorAll('.lesson-card[data-subject="' + subject + '"]');
+        var doneCount = 0;
+        cards.forEach(function (card) {
+          var id = card.getAttribute('data-lesson-id');
+          if (window.MathCourse && window.MathCourse.Progress.isDone(id)) {
+            doneCount++;
+          }
+        });
+        var label = subject === 'science' ? '理化進度' : '數學進度';
+        summaryEl.innerHTML = '<span>📊 ' + label + '：' + doneCount + ' / ' + cards.length + ' 單元完成</span>';
+      }
+
+      function setSubject(subject, updateHash) {
+        var isSci = subject === 'science';
+        document.body.classList.toggle('theme-science', isSci);
+        tabMath.classList.toggle('active', !isSci);
+        tabScience.classList.toggle('active', isSci);
+        tabMath.setAttribute('aria-selected', String(!isSci));
+        tabScience.setAttribute('aria-selected', String(isSci));
+
+        panelMath.style.display = isSci ? 'none' : 'flex';
+        panelScience.style.display = isSci ? 'flex' : 'none';
+
+        if (isSci) {
+          badgeEl.textContent = '108 課綱 ・ 國三上（第五冊）互動理化';
+          titleEl.textContent = '國中九年級上學期 理化動態教學';
+          descEl.textContent = '用看得懂的動態模擬與互動實驗室，搭配國語語音導覽與同步字幕，輕鬆掌握運動學、牛頓力學、功與能及電路奧秘！';
+        } else {
+          badgeEl.textContent = '108 課綱 ・ 國三上（第五冊）互動數學';
+          titleEl.textContent = '國中九年級上學期 數學動態教學';
+          descEl.textContent = '用看得懂的動態幾何與互動實驗，搭配國語語音導覽與同步字幕，輕鬆掌握相似形、圓與三角形的三心！';
+        }
+
+        updateProgress(subject);
+        try { localStorage.setItem(SUBJECT_KEY, subject); } catch (e) {}
+        if (updateHash) {
+          try { history.replaceState(null, '', '#' + subject); } catch (e) {}
+        }
+      }
+
+      tabMath.addEventListener('click', function () { setSubject('math', true); });
+      tabScience.addEventListener('click', function () { setSubject('science', true); });
+
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash === '#science') setSubject('science', false);
+        else if (window.location.hash === '#math') setSubject('math', false);
+      });
+
+      refreshCardStatuses();
+      var initial = 'math';
+      if (window.location.hash === '#science') {
+        initial = 'science';
+      } else if (window.location.hash === '#math') {
+        initial = 'math';
+      } else {
+        try {
+          var saved = localStorage.getItem(SUBJECT_KEY);
+          if (saved === 'science' || saved === 'math') initial = saved;
+        } catch (e) {}
+      }
+      setSubject(initial, false);
     })();
   </script>
 </body>

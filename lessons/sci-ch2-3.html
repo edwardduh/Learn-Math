@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2-3 牛頓第三運動定律與圓周運動 | 國九上理化動態教學</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="theme-science">
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-btn" href="../index.html#science">← 理化目錄</a>
+      <div class="topbar-title-wrap">
+        <div class="topbar-chapter">第二章：力與運動</div>
+        <h1 class="topbar-title">2-3 牛頓第三運動定律與圓周運動</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <select class="speed-select" id="select-speed" aria-label="語音速度">
+        <option value="0.85">0.85× 慢速</option>
+        <option value="1.0" selected>1.0× 正常</option>
+        <option value="1.2">1.2× 快速</option>
+      </select>
+      <button type="button" class="voice-toggle-btn active" id="btn-voice">🔊 <span class="label-text">語音開啟</span></button>
+    </div>
+  </header>
+
+  <main class="lesson-container">
+    <section class="stage-card">
+      <div class="stage-header">
+        <div class="mode-tabs" id="mode-tabs"></div>
+        <span class="interact-hint" id="interact-hint"></span>
+      </div>
+      <div class="canvas-wrap">
+        <svg id="lesson-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="interactive-panel" id="interactive-panel" style="display:none;"></div>
+      <div class="controls-bar">
+        <div class="ctrl-group">
+          <button type="button" class="ctrl-btn primary" id="btn-play">▶ 播放教學</button>
+          <button type="button" class="ctrl-btn" id="btn-replay">↻ 重播本步</button>
+        </div>
+        <div class="step-dots" id="step-dots"></div>
+        <div class="ctrl-group">
+          <button type="button" class="ctrl-btn" id="btn-prev">◀ 上一步</button>
+          <button type="button" class="ctrl-btn" id="btn-next">下一步 ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar-panel">
+      <div class="info-card">
+        <span class="step-badge" id="step-badge">步驟 1</span>
+        <h2 class="step-heading" id="step-heading">載入中...</h2>
+        <div class="caption-box" id="caption-box"></div>
+        <div class="formula-card" id="formula-card">
+          <div class="formula-label">重點觀念與公式</div>
+          <div class="formula-content" id="formula-content"></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="formula-label" style="color:var(--text-muted);margin-bottom:10px;">本單元學習步驟</div>
+        <ul class="step-list" id="step-list"></ul>
+      </div>
+      <nav class="lesson-footer-nav">
+        <a class="nav-pill" href="sci-ch2-2.html">← 2-2 牛頓第二定律</a>
+        <a class="nav-pill" href="sci-ch3-1.html">下一章：3-1 功與功率 →</a>
+      </nav>
+    </aside>
+  </main>
+
+  <script src="../js/speech.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/science-common.js"></script>
+  <script src="../js/lessons/sci-ch2-3.js"></script>
+</body>
+</html>

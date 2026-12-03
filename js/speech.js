@@ -69,16 +69,31 @@
       return;
     }
 
-    // 清理數學符號以便語音自然朗讀
+    // 清理數學與理化符號以便語音自然朗讀
     var cleanText = String(text)
       .replace(/△/g, '三角形 ')
+      .replace(/Δ/g, '變化量 ')
       .replace(/∠/g, '角 ')
       .replace(/∥/g, ' 平行 ')
       .replace(/⊥/g, ' 垂直 ')
       .replace(/≅/g, ' 全等於 ')
       .replace(/∼/g, ' 相似於 ')
+      .replace(/∝/g, ' 正比於 ')
+      .replace(/→/g, ' 變成 ')
+      .replace(/m\/s²/gi, ' 公尺每平方秒 ')
+      .replace(/m\/s/gi, ' 公尺每秒 ')
+      .replace(/km\/h/gi, ' 公里每小時 ')
+      .replace(/cm\/s/gi, ' 公分每秒 ')
+      .replace(/g\/cm³/gi, ' 公克每立方公分 ')
+      .replace(/Ω/g, ' 歐姆 ')
       .replace(/°/g, '度')
-      .replace(/π/g, '拍');
+      .replace(/π/g, '拍')
+      .replace(/½/g, '二分之一 ')
+      .replace(/²/g, '平方')
+      .replace(/³/g, '立方')
+      .replace(/×/g, ' 乘以 ')
+      .replace(/÷/g, ' 除以 ')
+      .replace(/＝/g, ' 等於 ');
 
     try {
       var utter = new SpeechSynthesisUtterance(cleanText);
